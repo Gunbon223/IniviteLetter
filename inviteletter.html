@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Graduation Invitation – Nguyễn Như Huy Hoàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800;900&family=Merriweather:wght@400;700;900&family=Allura&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;            /* page background */
+      --card:#ffffff;          /* card background */
+      --text:#0b0f14;          /* primary text */
+      --muted:#5b6573;         /* secondary text */
+      --line:#e5e7eb;          /* subtle divider */
+      --gold:#d4af6a;          /* thin gold lines for pattern */
+      --gold-light:#f4e4a6;    /* lighter gold for gradients */
+      --gold-dark:#b8943d;     /* darker gold for depth */
+      --gold-bright:#ffd700;   /* bright gold for name */
+      --gold-deep:#b8860b;     /* deep gold for shadows */
+      --copper:#cd7f32;        /* copper accent */
+      --bronze:#cd7f32;        /* bronze accent */
+      --radius:22px;
+      --shadow:0 14px 34px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      display:grid; place-items:center; padding:64px 24px;
+    }
+
+    /* stack with patterned back card */
+    .stack{ position:relative; width:min(680px, 88vw); aspect-ratio: 3/4; }
+
+    .back-card{
+      position:absolute; inset:0; transform:translate(18px,18px);
+      border-radius:var(--radius);
+      background: linear-gradient(135deg, 
+        #1a1a2e 0%, 
+        #16213e 15%, 
+        #0f3460 30%, 
+        #533483 45%, 
+        #7209b7 60%, 
+        #a663cc 75%, 
+        #4c956c 90%, 
+        #2f9b69 100%
+      );
+      /* Elegant gold chevron pattern */
+      background-image:
+        /* Primary gold chevron with shine effect */
+        linear-gradient(135deg, 
+          transparent 20%, 
+          rgba(255, 239, 148, 0.9) 22%, 
+          var(--gold-bright) 25%, 
+          var(--gold-deep) 28%, 
+          transparent 30%, 
+          transparent 45%, 
+          rgba(255, 239, 148, 0.9) 47%, 
+          var(--gold-bright) 50%, 
+          var(--gold-deep) 53%, 
+          transparent 55%, 
+          transparent 70%, 
+          rgba(255, 239, 148, 0.9) 72%, 
+          var(--gold-bright) 75%, 
+          var(--gold-deep) 78%, 
+          transparent 80%
+        ),
+        /* Secondary metallic accent chevron */
+        linear-gradient(135deg, 
+          transparent 24%, 
+          rgba(255, 215, 0, 0.6) 25%, 
+          transparent 26%, 
+          transparent 49%, 
+          rgba(255, 215, 0, 0.6) 50%, 
+          transparent 51%, 
+          transparent 74%, 
+          rgba(255, 215, 0, 0.6) 75%, 
+          transparent 76%
+        );
+      background-size:45px 45px, 45px 45px;
+      background-position: 0 0, 2px 2px;
+      box-shadow:
+        0 22px 46px rgba(0,0,0,.28),
+        inset 0 0 100px rgba(255, 215, 0, 0.1);
+      animation: backgroundShimmer 4s ease-in-out infinite;
+    }
+    
+    @keyframes backgroundShimmer {
+      0%, 100% { 
+        filter: brightness(1) saturate(1);
+      }
+      50% { 
+        filter: brightness(1.1) saturate(1.2);
+      }
+    }
+
+    .card{
+      position:relative; z-index:1;
+      width:100%; border-radius:var(--radius);
+      background:var(--card);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      padding:clamp(40px, 6vw, 72px) clamp(32px, 5vw, 56px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      min-height:600px;
+    }
+
+    .kicker{ font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:clamp(.78rem, 1.1vw, .95rem); color:var(--muted); text-align:center;}
+
+    h1{ margin:.4rem 0 0; line-height:1.1; font-size:clamp(2.2rem, 5.8vw, 3.8rem); font-weight:900; color:var(--text); text-align:center;}
+
+    .sub{ margin:1.2rem 0 0; color:var(--muted); font-weight:500; font-size:clamp(1rem, 2.1vw, 1.15rem); text-align:center; max-width:400px; margin-left:auto; margin-right:auto;}
+
+    .honoring{ margin:2.4rem 0 .2rem; font-size:clamp(.92rem, 1.4vw, 1.05rem); color:var(--muted); letter-spacing:.04em; font-weight:600; text-align:center;}
+
+    .name{ 
+      font-weight:800; 
+      line-height:1.05; 
+      font-size:clamp(2.2rem, 7vw, 4.2rem); 
+      text-align:center; 
+      margin:0.5rem 0 2rem;
+      /* Brighter metallic gold text only */
+      background: linear-gradient(45deg, 
+        #b8860b 0%, 
+        #ffd700 20%, 
+        #ffef94 35%, 
+        #ffffff 50%, 
+        #ffef94 65%, 
+        #ffd700 80%, 
+        #eebc3e 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 
+        2px 2px 4px rgba(253, 204, 78, 0.6),
+        0 0 8px rgba(187, 159, 2, 0.4);
+      filter: drop-shadow(3px 3px 6px rgba(184, 134, 11, 0.5));
+      position: relative;
+      letter-spacing: 0.02em;
+    }
+
+    .divider{ height:1px; width:60%; margin:2rem auto 1.5rem; background:var(--line) }
+
+    .details{ display:grid; gap:.8rem; margin-top:1.5rem; font-size:clamp(1rem, 2vw, 1.1rem); max-width:350px; margin-left:auto; margin-right:auto;}
+    .details .row{ display:flex; align-items:center; justify-content:center; gap:.75rem; color:var(--text); text-align:center; flex-direction:column;}
+    .details .label{ color:var(--muted); width:auto; flex:none; font-weight:600; margin-bottom:0.25rem; }
+
+    .cta{ margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:.8rem }
+    .btn{ appearance:none; border:1px solid var(--line); border-radius:12px; padding:.8rem 1.05rem; font-weight:700;
+      background:#fff; color:var(--text); cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; text-decoration:none; display:inline-flex; align-items:center; gap:.5rem }
+    .btn:hover{ transform:translateY(-1px); box-shadow:0 10px 18px rgba(0,0,0,.08) }
+    .note{ color:var(--muted); font-size:clamp(.9rem, 1.7vw, 1rem)}
+
+    .cap{ height:1.25em; width:1.25em; display:inline-block; vertical-align:-.2em; }
+
+    @media print{
+      body{ background:#fff; }
+      .back-card{ display:none }
+      .card{ box-shadow:none; border:1px solid var(--line); }
+      .btn{ display:none }
+    }
+  </style>
+</head>
+<body>
+  <div class="stack">
+    <div class="back-card" aria-hidden="true"></div>
+    <main class="card" role="article" aria-label="Graduation invitation">
+      <div class="kicker">You're invited</div>
+      <h1>Join us for a graduation celebration</h1>
+      <p class="sub">Come celebrate this achievement together with friends and family.</p>
+
+      <p class="honoring">Honoring</p>
+      <div class="name">Nguyễn Như Huy Hoàng</div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="details" aria-label="Event details">
+        <div class="row"><span class="label">Date</span> <time datetime="2025-09-06">Saturday, September 6, 2025</time></div>
+        <div class="row"><span class="label">Location</span> University of Transport and Communications</div>
+      </section>
+
+
+    </main>
+  </div>
+</body>
+</html>
